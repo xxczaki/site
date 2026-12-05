@@ -1,4 +1,16 @@
 {
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
-	"extends": ["github>xxczaki/renovate-config", "customManagers:biomeVersions"]
+	"extends": [
+		"github>xxczaki/renovate-config",
+		"customManagers:biomeVersions"
+	],
+	"packageRules": [
+		{
+			"description": "astro check does not support TypeScript 7 yet (withastro/roadmap#1321)",
+			"matchPackageNames": [
+				"typescript"
+			],
+			"allowedVersions": "<7"
+		}
+	]
 }
