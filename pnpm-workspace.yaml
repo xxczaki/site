@@ -2,3 +2,5 @@ allowBuilds:
   esbuild: true
   sharp: true
   workerd: true
+  "@biomejs/biome": true
+  "@tailwindcss/oxide": true
