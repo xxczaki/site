@@ -52,7 +52,7 @@ This is a personal website built with Astro, using TailwindCSS for styling and d
 
 ### Astro Configuration
 - Site URL: https://www.xxczaki.com
-- MDX integration with remark-smartypants for typography
+- MDX integration with Astro's default smart punctuation
 - Sitemap and robots.txt generation
 - TailwindCSS via Vite plugin
 
