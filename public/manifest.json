@@ -1,5 +1,5 @@
 {
-	"name": "Personal website of Antoni Kępiński",
+	"name": "Antoni Kępiński",
 	"short_name": "xxczaki.com",
 	"icons": [
 		{
@@ -15,5 +15,5 @@
 	],
 	"background_color": "#e5e5e5",
 	"theme_color": "#e5e5e5",
-	"display": "fullscreen"
+	"display": "browser"
 }

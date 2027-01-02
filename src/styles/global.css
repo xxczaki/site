@@ -1,6 +1,58 @@
-@import "tailwindcss";
+:root {
+	color-scheme: light dark;
+	--background: light-dark(#e5e5e5, #171717);
+	--text: light-dark(#262626, #e5e5e5);
+	--soft: light-dark(#777, #737373);
+}
 
-@theme {
-	--font-sans: var(--font-whyte);
-	--font-mono: var(--font-favorit-mono);
+* {
+	box-sizing: border-box;
+}
+
+html {
+	background: var(--background);
+	-webkit-tap-highlight-color: transparent;
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	padding: clamp(16px, 2.2vw, 40px);
+	color: var(--text);
+	font:
+		500 1rem / 1.5 var(--font-whyte-plus),
+		system-ui,
+		sans-serif;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+p {
+	margin: 0;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+	text-decoration-thickness: 0.045em;
+	/* Below the tails of letters like "y", so it never breaks. */
+	text-decoration-skip-ink: none;
+	text-underline-offset: 0.225em;
+}
+
+a:focus-visible {
+	text-decoration-line: underline;
+	outline: none;
+}
+
+@media (hover: hover) {
+	a:hover {
+		text-decoration-line: underline;
+	}
+}
+
+::selection {
+	background: var(--text);
+	color: var(--background);
 }

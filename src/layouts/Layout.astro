@@ -1,89 +1,50 @@
 ---
 import '../styles/global.css';
-
 import { Font } from 'astro:assets';
 
-import Background from '../components/Background.astro';
-import Content from '../components/Content.astro';
+import { DESCRIPTION, PERSON } from '../data/person';
+import { getSchema } from '../data/schema';
 
-type Props = {
-	frontmatter: {
-		title: string;
-	};
-};
-
-const { frontmatter } = Astro.props;
+const site = Astro.site as URL;
+const url = new URL(Astro.url.pathname, site).href;
+const image = new URL('/og.jpg', site).href;
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, viewport-fit=cover" />
-		<title>{frontmatter.title} | Antoni Kępiński</title>
-		<Font cssVariable="--font-whyte" preload />
-		<Font cssVariable="--font-favorit-mono" preload />
-		<meta name="description" content="Personal website of Antoni Kępiński, a security engineer based in Berlin, Germany." />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>{PERSON.name}</title>
+		<meta name="description" content={DESCRIPTION} />
+		<link rel="canonical" href={url} />
+		<Font cssVariable="--font-whyte-plus" preload />
+		<link rel="icon" href="/favicon.ico" sizes="48x48" />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="manifest" href="/manifest.json" />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e5e5e5" />
+		<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171717" />
+		<meta name="color-scheme" content="light dark" />
 		<meta name="generator" content={Astro.generator} />
-		<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />
-		<meta property="og:image" content="https://www.xxczaki.com/og.jpg" />
+		<meta property="og:type" content="profile" />
+		<meta property="og:site_name" content={PERSON.name} />
+		<meta property="og:locale" content="en_US" />
+		<meta property="og:url" content={url} />
+		<meta property="og:title" content={PERSON.name} />
+		<meta property="og:description" content={DESCRIPTION} />
+		<meta property="og:image" content={image} />
+		<meta property="og:image:type" content="image/jpeg" />
 		<meta property="og:image:width" content="1200" />
-		<meta property="og:image:height" content="600" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={`I’m ${PERSON.name}. ${DESCRIPTION}`} />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:site" content="@xxczaki" />
 		<meta name="twitter:creator" content="@xxczaki" />
-		<link rel="icon" href="/favicon.ico" sizes="48x48" />
-		<link rel="icon" href="/icon-192.png" type="image/png" />
-		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-		<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e5e5e5" />
-		<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171717" />
-		<link rel="manifest" href="manifest.json" />
-		{frontmatter.title === 'Impressum' && <meta name="robots" content="noindex, nofollow" />}
-		<script is:inline type="application/ld+json">
-			{
-				"@context": "https://schema.org",
-				"@type": "ProfilePage",
-				"mainEntity": {
-					"@type": "Person",
-					"url": "https://www.xxczaki.com",
-					"image": "https://www.xxczaki.com/me.jpg",
-					"name": "Antoni Kępiński",
-					"alternateName": "xxczaki",
-					"description": "Security Engineer",
-					"jobTitle": "Security Engineer",
-					"worksFor": {
-						"@type": "Organization",
-						"name": "Kombo",
-						"url": "https://kombo.dev"
-					},
-					"sameAs": [
-						"https://x.com/xxczaki",
-						"https://bsky.app/profile/xxczaki.com",
-						"https://github.com/xxczaki",
-						"https://www.linkedin.com/in/xxczaki"
-					]
-				}
-			}
-		</script>
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(getSchema(site))} />
 	</head>
-	<body class="bg-neutral-200 text-neutral-700 dark:bg-neutral-900 dark:text-neutral-300 min-h-screen font-sans text-pretty">
-		<Background />
-		<div class="relative z-10 w-full flex justify-center pt-8 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-			<Content>
-				<slot />
-			</Content>
-		</div>
-		{frontmatter.title !== 'Impressum' && <a href="/impressum" class="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-10 text-sm text-neutral-500 hover:text-neutral-600 dark:text-neutral-500 dark:hover:text-neutral-400 transition-colors select-none underline decoration-neutral-400 hover:decoration-neutral-500 dark:decoration-neutral-600 dark:hover:decoration-neutral-500 decoration-[1.25px]">Impressum</a>}
+	<body>
+		<slot />
 	</body>
 </html>
-<style is:global>
-	::selection {
-		background-color: var(--color-neutral-700);
-		color: var(--color-neutral-200);
-
-		@media (prefers-color-scheme: dark) {
-    		background-color: var(--color-neutral-300);
-    		color: var(--color-neutral-900);
-  		}
-	}
-</style>

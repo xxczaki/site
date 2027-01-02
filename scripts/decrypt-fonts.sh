@@ -9,7 +9,7 @@ fi
 for f in src/fonts/*.enc; do
   out="${f%.enc}"
   if [ ! -f "$out" ]; then
-    openssl aes-256-cbc -d -pbkdf2 -in "$f" -out "$out" -pass "pass:$FONT_KEY"
+    openssl aes-256-cbc -d -pbkdf2 -in "$f" -out "$out" -pass env:FONT_KEY
     echo "Decrypted $out"
   fi
 done

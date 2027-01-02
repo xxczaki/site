@@ -10,4 +10,4 @@ node = "26.15.1"
 _.path = ["{{config_root}}/node_modules/.bin"]
 
 [hooks]
-postinstall = "corepack enable && pnpm install"
+postinstall = "pnpm install"
