@@ -1,56 +1,31 @@
 import { defineConfig, fontProviders } from 'astro/config';
-import tailwindcss from '@tailwindcss/vite';
-import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
-import robotsTxt from 'astro-robots-txt';
 
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://www.xxczaki.com',
-	integrations: [
-		mdx(),
-		sitemap({ filter: (page) => !page.includes('/impressum') }),
-		robotsTxt(),
-	],
-	vite: {
-		plugins: [tailwindcss()],
-	},
+	integrations: [sitemap()],
 	fonts: [
 		{
-			name: 'Whyte',
-			cssVariable: '--font-whyte',
+			// Whyte with an axis for its ink traps.
+			name: 'Whyte Plus',
+			cssVariable: '--font-whyte-plus',
 			provider: fontProviders.local(),
-			weights: ['400 500'],
-			styles: ['normal'],
-			display: 'optional',
-			fallbacks: ['sans-serif'],
-			options: {
-				variants: [
-					{
-						src: ['./src/fonts/ABCWhyteVariableEdu.woff2'],
-						weight: '400 500',
-					},
-				],
-			},
-		},
-		{
-			name: 'Favorit Mono',
-			cssVariable: '--font-favorit-mono',
-			provider: fontProviders.local(),
-			weights: ['300'],
-			styles: ['normal'],
 			display: 'swap',
-			fallbacks: ['monospace'],
+			fallbacks: [],
 			options: {
 				variants: [
 					{
-						src: ['./src/fonts/ABCFavoritMonoVariableEdu.woff2'],
-						weight: '300',
+						src: ['./src/fonts/ABCWhytePlusVariableEdu.woff2'],
+						weight: '500',
+						style: 'normal',
 					},
 				],
 			},
 		},
 	],
+	// The styles are smaller than what a request for them would cost.
+	build: { inlineStylesheets: 'always' },
 	security: {
 		csp: true,
 	},

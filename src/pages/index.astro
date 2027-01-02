@@ -1,0 +1,62 @@
+---
+import { PERSON, PROFILES } from '../data/person';
+import Layout from '../layouts/Layout.astro';
+
+const { employer, name } = PERSON;
+---
+
+<Layout>
+	<main>
+		<p class="statement">I’m <strong>{name}</strong>. I&nbsp;work on security at <a href={employer.url}>{employer.name}</a> in Berlin and run <a href="https://www.parsify.eu">Parsify</a> on the side. I&nbsp;used to be at <a href="https://www.omnicalculator.com">Omni Calculator</a> and <a href="https://mypolitics.pl">myPolitics</a>, and helped maintain <a href="https://github.com/node-fetch/node-fetch">node-fetch</a>. I&nbsp;was on <a href="https://changelog.com/jsparty/85">JS Party</a> at 16, and part of that conversation ended up <a href="https://press.stripe.com/working-in-public">in a book</a>. Find me on <a href={PROFILES.GitHub} rel="me">GitHub</a>, <a href={PROFILES.LinkedIn} rel="me">LinkedIn</a>, <a href={PROFILES.Bluesky} rel="me">Bluesky</a>, and&nbsp;<a href={PROFILES.X} rel="me">X</a>.</p>
+	</main>
+</Layout>
+<style>
+	/* How much ink is in the traps, the notches in the corners of the letters. */
+	@property --ink {
+		syntax: "<number>";
+		inherits: false;
+		initial-value: 0;
+	}
+
+	.statement {
+		color: var(--soft);
+		/* Fills the screen, whichever side of it is shorter. */
+		font-size: min(5.9vw, 9.8svh);
+		line-height: 1.05;
+		letter-spacing: -0.027em;
+		font-variation-settings: "INKT" calc(1 - var(--ink));
+	}
+
+	.statement strong,
+	.statement a {
+		color: var(--text);
+		font-weight: inherit;
+		white-space: nowrap;
+	}
+
+	/* Each element has its own amount of ink, so the links have to ask for the traps again. */
+	.statement a {
+		font-variation-settings: "INKT" calc(1 - var(--ink));
+		/* Dries slower than it spreads. */
+		transition: --ink 0.5s;
+	}
+
+	.statement a:focus-visible {
+		--ink: 1;
+		transition-duration: 0.12s;
+	}
+
+	@media (hover: hover) {
+		.statement a:hover {
+			--ink: 1;
+			transition-duration: 0.12s;
+		}
+	}
+
+	@media (max-aspect-ratio: 1) {
+		.statement {
+			font-size: min(9.1vw, 6svh);
+			line-height: 1.1;
+		}
+	}
+</style>
