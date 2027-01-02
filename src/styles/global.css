@@ -21,7 +21,7 @@ body {
 	padding: clamp(16px, 2.2vw, 40px);
 	color: var(--text);
 	font:
-		500 16px / 1.5 var(--font-whyte-plus),
+		500 1rem / 1.5 var(--font-whyte-plus),
 		system-ui,
 		sans-serif;
 	-webkit-font-smoothing: antialiased;

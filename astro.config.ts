@@ -11,7 +11,8 @@ export default defineConfig({
 			name: 'Whyte Plus',
 			cssVariable: '--font-whyte-plus',
 			provider: fontProviders.local(),
-			display: 'swap',
+			// With "swap", the whole page would jump when the font arrives.
+			display: 'block',
 			fallbacks: [],
 			options: {
 				variants: [

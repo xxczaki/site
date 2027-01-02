@@ -7,7 +7,7 @@ const { employer, name } = PERSON;
 
 <Layout>
 	<main>
-		<p class="statement">I’m <strong>{name}</strong>. I&nbsp;work on security at <a href={employer.url}>{employer.name}</a> in Berlin and run <a href="https://www.parsify.eu">Parsify</a> on the side. I&nbsp;used to be at <a href="https://www.omnicalculator.com">Omni Calculator</a> and <a href="https://mypolitics.pl">myPolitics</a>, and helped maintain <a href="https://github.com/node-fetch/node-fetch">node-fetch</a>. I&nbsp;was on <a href="https://changelog.com/jsparty/85">JS Party</a> at 16, and part of that conversation ended up <a href="https://press.stripe.com/working-in-public">in a book</a>. Find me on <a href={PROFILES.GitHub} rel="me">GitHub</a>, <a href={PROFILES.LinkedIn} rel="me">LinkedIn</a>, <a href={PROFILES.Bluesky} rel="me">Bluesky</a>, and&nbsp;<a href={PROFILES.X} rel="me">X</a>.</p>
+		<div class="statement"><h1>I’m <strong>{name}</strong>.</h1> <p>I&nbsp;work on security at <a href={employer.url}>{employer.name}</a> in Berlin and run <a href="https://www.parsify.eu">Parsify</a> on the side. I&nbsp;used to be at <a href="https://www.omnicalculator.com">Omni Calculator</a> and <a href="https://mypolitics.pl">myPolitics</a>, and helped maintain <a href="https://github.com/node-fetch/node-fetch">node-fetch</a>. I&nbsp;was on <a href="https://changelog.com/jsparty/85">JS Party</a> at 16, and part of that conversation ended up <a href="https://stripe.press/book/working-in-public">in a book</a>. Find me on <a href={PROFILES.GitHub} rel="me">GitHub</a>, <a href={PROFILES.LinkedIn} rel="me">LinkedIn</a>, <a href={PROFILES.Bluesky} rel="me">Bluesky</a>, and&nbsp;<a href={PROFILES.X} rel="me">X</a>.</p></div>
 	</main>
 </Layout>
 <style>
@@ -20,11 +20,18 @@ const { employer, name } = PERSON;
 
 	.statement {
 		color: var(--soft);
-		/* Fills the screen, whichever side of it is shorter. */
-		font-size: min(5.9vw, 9.8svh);
+		/* Fills the screen, whichever side of it is shorter. The rem part only matters when you zoom in. */
+		font-size: max(2rem, min(5.9vw, 9.8svh));
 		line-height: 1.05;
 		letter-spacing: -0.027em;
 		font-variation-settings: "INKT" calc(1 - var(--ink));
+	}
+
+	/* One paragraph to the eye, a heading and a paragraph to screen readers. */
+	.statement h1,
+	.statement p {
+		display: inline;
+		font: inherit;
 	}
 
 	.statement strong,
@@ -55,7 +62,7 @@ const { employer, name } = PERSON;
 
 	@media (max-aspect-ratio: 1) {
 		.statement {
-			font-size: min(9.1vw, 6svh);
+			font-size: max(1.8rem, min(9.1vw, 6svh));
 			line-height: 1.1;
 		}
 	}

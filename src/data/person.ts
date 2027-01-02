@@ -2,7 +2,7 @@ export const PERSON = {
 	name: 'Antoni Kępiński',
 	username: 'xxczaki',
 	jobTitle: 'Security Engineer',
-	employer: { name: 'Kombo', url: 'https://kombo.dev' },
+	employer: { name: 'Kombo', url: 'https://www.kombo.dev' },
 } as const;
 
 export const DESCRIPTION =
