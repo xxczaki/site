@@ -4,6 +4,7 @@ min_version = "2025.1.0"
 experimental = true
 
 [tools]
+pnpm = "12.31.0"
 node = "26.15.1"
 
 [env]
