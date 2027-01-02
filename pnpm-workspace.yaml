@@ -3,6 +3,5 @@ allowBuilds:
   sharp: true
   workerd: true
   "@biomejs/biome": true
-  "@tailwindcss/oxide": true
 
 minimumReleaseAge: 5760
